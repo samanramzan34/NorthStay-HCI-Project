@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search Hotels & Resorts | NorthStay Northern Pakistan</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  
+    <nav class="navbar">
+      <a href="index.html" class="logo">🏔️ North<span>Stay</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html" >Home</a></li>
+<li><a href="destinations.html" >Destinations</a></li>
+<li><a href="search.html" class="active">Find Hotels</a></li>
+<li><a href="travel-guide.html" >Travel Guide</a></li>
+<li><a href="my-trips.html" >My Trips</a></li>
+
+      </ul>
+      <div style="display:flex; gap:0.7rem;">
+        <a href="login.html" class="btn btn-outline">Sign In</a>
+        <a href="search.html" class="btn btn-accent">Book Now</a>
+      </div>
+    </nav>
+    
+  
+  <div class="page-banner">
+    <div class="breadcrumb"><a href="index.html">Home</a> / Search Hotels</div>
+    <h1>Available Stays in Northern Pakistan</h1>
+    <p>Filter by valley, budget per night, and verified traveler ratings</p>
+  </div>
+  <section class="container">
+    <div class="split-layout" style="grid-template-columns: 280px 1fr;">
+      <aside class="sidebar-filters">
+        <h3 style="margin-bottom:1rem;">Filter Stays</h3>
+        <div class="form-group">
+          <label>Select Valley</label>
+          <select id="filter-valley" onchange="renderHotels()">
+            <option value="ALL">All Northern Valleys</option>
+            <option value="Hunza Valley">Hunza Valley</option>
+            <option value="Skardu">Skardu</option>
+            <option value="Swat Valley">Swat Valley</option>
+            <option value="Naran Kaghan">Naran Kaghan</option>
+            <option value="Fairy Meadows">Fairy Meadows</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Max Price (PKR / Night)</label>
+          <select id="filter-price" onchange="renderHotels()">
+            <option value="50000">Any Budget</option>
+            <option value="15000">Up to PKR 15,000</option>
+            <option value="20000">Up to PKR 20,000</option>
+            <option value="25000">Up to PKR 25,000</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Included Amenities</label>
+          <div style="font-size:0.9rem; display:flex; flex-direction:column; gap:0.4rem;">
+            <label><input type="checkbox" checked /> Free Breakfast</label>
+            <label><input type="checkbox" checked /> 24/7 Room Heating</label>
+            <label><input type="checkbox" /> Mountain View Balcony</label>
+            <label><input type="checkbox" /> Jeep / Airport Transfer</label>
+          </div>
+        </div>
+        <button onclick="document.getElementById('filter-valley').value='ALL'; document.getElementById('filter-price').value='50000'; renderHotels();" class="btn btn-outline" style="width:100%;">Reset Filters</button>
+      </aside>
+
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.2rem;">
+          <p id="result-count" style="font-weight:700;">Showing 6 verified properties</p>
+          <span class="badge badge-amber">✓ Instant Confirmation Guaranteed</span>
+        </div>
+        <div class="grid-3" id="search-results-grid" style="grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));"></div>
+      </div>
+    </div>
+  </section>
+
+  
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4 style="font-size:1.3rem;">🏔️ NorthStay Pakistan</h4>
+      <p style="font-size:0.9rem; line-height:1.7;">Pakistan's premier hotel & resort booking platform for Hunza, Skardu, Swat, Naran, and Fairy Meadows. Verified stays, instant e-tickets, and local travel support.</p>
+    </div>
+    <div>
+      <h4>Top Valleys</h4>
+      <ul>
+        <li><a href="destinations.html">Hunza Valley</a></li>
+        <li><a href="destinations.html">Skardu & Baltistan</a></li>
+        <li><a href="destinations.html">Swat & Kalam</a></li>
+        <li><a href="destinations.html">Naran & Kaghan</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="search.html">Browse Hotels</a></li>
+        <li><a href="my-trips.html">My Bookings</a></li>
+        <li><a href="travel-guide.html">Road & Weather Guide</a></li>
+        <li><a href="login.html">Account Portal</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>24/7 Traveler Support</h4>
+      <ul>
+        <li>📞 +92 51 844 9900</li>
+        <li>✉️ care@northstay.pk</li>
+        <li>📍 Blue Area, Islamabad</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 NorthStay — Northern Pakistan Tourism Platform | Designed by Saman Ramzan (FA24B1-CS-031)
+  </div>
+</footer>
+<script src="js/app.js"></script>
+
+  
+<script>
+  function renderHotels() {
+    const valley = document.getElementById('filter-valley').value;
+    const maxPrice = parseInt(document.getElementById('filter-price').value);
+    const filtered = HOTELS.filter(h => (valley === 'ALL' || h.valley === valley) && h.price <= maxPrice);
+    document.getElementById('result-count').innerText = `Showing ${filtered.length} verified properties`;
+    const grid = document.getElementById('search-results-grid');
+    grid.innerHTML = '';
+    filtered.forEach(h => {
+      grid.innerHTML += `
+        <div class="card">
+          <img class="card-img" src="${h.img}" alt="${h.name}">
+          <div class="card-body">
+            <span class="badge">${h.valley} • ${h.tag}</span>
+            <h3 class="card-title">${h.name}</h3>
+            <p class="card-meta">📍 ${h.location} • ⭐ ${h.rating} (${h.reviews})</p>
+            <div class="card-footer">
+              <div class="price">PKR ${h.price.toLocaleString()} <span>/ night</span></div>
+              <button onclick="selectHotel('${h.id}')" class="btn btn-primary">Select</button>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+  }
+  renderHotels();
+</script>
+
+</body>
+</html>

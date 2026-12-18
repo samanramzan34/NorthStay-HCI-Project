@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Select Room Category | NorthStay Northern Pakistan</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  
+    <nav class="navbar">
+      <a href="index.html" class="logo">🏔️ North<span>Stay</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html" >Home</a></li>
+<li><a href="destinations.html" >Destinations</a></li>
+<li><a href="search.html" class="active">Find Hotels</a></li>
+<li><a href="travel-guide.html" >Travel Guide</a></li>
+<li><a href="my-trips.html" >My Trips</a></li>
+
+      </ul>
+      <div style="display:flex; gap:0.7rem;">
+        <a href="login.html" class="btn btn-outline">Sign In</a>
+        <a href="search.html" class="btn btn-accent">Book Now</a>
+      </div>
+    </nav>
+    
+  
+  <div class="page-banner">
+    <div class="breadcrumb"><a href="hotel-details.html">Hotel Details</a> / Select Room</div>
+    <h1 id="room-hotel-name">Choose Your Room</h1>
+    <p>Compare room categories, bed sizes, and private balcony views</p>
+  </div>
+  <section class="container">
+    <div class="grid-3">
+      <div class="card">
+        <img class="card-img" src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80" alt="Standard">
+        <div class="card-body">
+          <span class="badge">2 Guests • Queen Bed</span>
+          <h3 class="card-title">Standard Valley View Room</h3>
+          <p class="card-meta">Cozy wooden interior, attached heated bath, garden & valley window, complimentary breakfast.</p>
+          <div class="card-footer">
+            <div class="price" id="p1">PKR 15,000 <span>/ night</span></div>
+            <button onclick="selectRoom('Standard Valley View Room', baseP)" class="btn btn-primary">Book Room</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="border:2px solid var(--accent);">
+        <img class="card-img" src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" alt="Deluxe">
+        <div class="card-body">
+          <span class="badge badge-amber">Most Popular • Private Balcony</span>
+          <h3 class="card-title">Deluxe Panoramic Peak Suite</h3>
+          <p class="card-meta">Floor-to-ceiling glass balcony facing snow peaks, King bed, fireplace lounge & organic breakfast.</p>
+          <div class="card-footer">
+            <div class="price" id="p2">PKR 21,000 <span>/ night</span></div>
+            <button onclick="selectRoom('Deluxe Panoramic Peak Suite', baseP + 5500)" class="btn btn-accent">Book Suite</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img class="card-img" src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" alt="Family">
+        <div class="card-body">
+          <span class="badge">4-5 Guests • 2 Interconnected Rooms</span>
+          <h3 class="card-title">Royal Family Wooden Villa</h3>
+          <p class="card-meta">Two master bedrooms, private bonfire patio, dedicated butler service & jeep parking.</p>
+          <div class="card-footer">
+            <div class="price" id="p3">PKR 32,000 <span>/ night</span></div>
+            <button onclick="selectRoom('Royal Family Wooden Villa', baseP + 14000)" class="btn btn-primary">Book Villa</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4 style="font-size:1.3rem;">🏔️ NorthStay Pakistan</h4>
+      <p style="font-size:0.9rem; line-height:1.7;">Pakistan's premier hotel & resort booking platform for Hunza, Skardu, Swat, Naran, and Fairy Meadows. Verified stays, instant e-tickets, and local travel support.</p>
+    </div>
+    <div>
+      <h4>Top Valleys</h4>
+      <ul>
+        <li><a href="destinations.html">Hunza Valley</a></li>
+        <li><a href="destinations.html">Skardu & Baltistan</a></li>
+        <li><a href="destinations.html">Swat & Kalam</a></li>
+        <li><a href="destinations.html">Naran & Kaghan</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="search.html">Browse Hotels</a></li>
+        <li><a href="my-trips.html">My Bookings</a></li>
+        <li><a href="travel-guide.html">Road & Weather Guide</a></li>
+        <li><a href="login.html">Account Portal</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>24/7 Traveler Support</h4>
+      <ul>
+        <li>📞 +92 51 844 9900</li>
+        <li>✉️ care@northstay.pk</li>
+        <li>📍 Blue Area, Islamabad</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 NorthStay — Northern Pakistan Tourism Platform | Designed by Saman Ramzan (FA24B1-CS-031)
+  </div>
+</footer>
+<script src="js/app.js"></script>
+
+  
+<script>
+  const hotelObj = getSelectedHotel();
+  const baseP = hotelObj.price;
+  document.getElementById('room-hotel-name').innerText = "Select a Room at " + hotelObj.name;
+  document.getElementById('p1').innerHTML = `PKR ${baseP.toLocaleString()} <span>/ night</span>`;
+  document.getElementById('p2').innerHTML = `PKR ${(baseP + 5500).toLocaleString()} <span>/ night</span>`;
+  document.getElementById('p3').innerHTML = `PKR ${(baseP + 14000).toLocaleString()} <span>/ night</span>`;
+</script>
+
+</body>
+</html>

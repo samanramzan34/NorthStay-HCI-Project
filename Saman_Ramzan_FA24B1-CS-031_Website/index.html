@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home - Explore Northern Pakistan Stays | NorthStay Northern Pakistan</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  
+    <nav class="navbar">
+      <a href="index.html" class="logo">🏔️ North<span>Stay</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+<li><a href="destinations.html" >Destinations</a></li>
+<li><a href="search.html" >Find Hotels</a></li>
+<li><a href="travel-guide.html" >Travel Guide</a></li>
+<li><a href="my-trips.html" >My Trips</a></li>
+
+      </ul>
+      <div style="display:flex; gap:0.7rem;">
+        <a href="login.html" class="btn btn-outline">Sign In</a>
+        <a href="search.html" class="btn btn-accent">Book Now</a>
+      </div>
+    </nav>
+    
+  
+  <section class="hero">
+    <div class="hero-badge">✨ #1 Hotel Booking Platform for Northern Pakistan</div>
+    <h1>Wake Up to Snow-Capped Peaks & Turquoise Lakes</h1>
+    <p>Discover verified luxury resorts, wooden cottages, and scenic hotels across Hunza, Skardu, Swat, and Naran with instant confirmation.</p>
+    
+    <form class="search-box" onsubmit="event.preventDefault(); window.location.href='search.html';">
+      <div class="search-field">
+        <label>Destination Valley</label>
+        <select>
+          <option>Hunza Valley (Karimabad / Attabad)</option>
+          <option>Skardu (Kachura / Shigar)</option>
+          <option>Swat Valley (Malam Jabba / Kalam)</option>
+          <option>Naran & Kaghan</option>
+          <option>Fairy Meadows</option>
+        </select>
+      </div>
+      <div class="search-field">
+        <label>Check-In</label>
+        <input type="date" value="2026-06-15" required />
+      </div>
+      <div class="search-field">
+        <label>Check-Out</label>
+        <input type="date" value="2026-06-18" required />
+      </div>
+      <div class="search-field">
+        <label>Guests</label>
+        <select>
+          <option>2 Adults, 1 Room</option>
+          <option>4 Adults, 2 Rooms</option>
+          <option>Family Suite (5+)</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-accent" style="height:100%;">🔍 Search Stays</button>
+    </form>
+  </section>
+
+  <section class="container">
+    <div class="section-header">
+      <div>
+        <h2>Featured Mountain Resorts</h2>
+        <p>Handpicked properties with panoramic views, central heating, and 4.7+ guest ratings</p>
+      </div>
+      <a href="search.html" class="btn btn-outline">View All 45+ Hotels →</a>
+    </div>
+    <div class="grid-3" id="featured-grid"></div>
+  </section>
+
+  <section style="background:#eef5f2; padding:4rem 5%;">
+    <div style="max-width:1200px; margin:0 auto;">
+      <div class="section-header">
+        <div>
+          <h2>Explore Popular Valleys</h2>
+          <p>Plan your northern itinerary by region</p>
+        </div>
+        <a href="destinations.html" class="btn btn-primary">Explore All Valleys</a>
+      </div>
+      <div class="grid-4">
+        <div class="card" onclick="window.location.href='destinations.html'" style="cursor:pointer;">
+          <img class="card-img" src="https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=600&q=80" alt="Hunza" />
+          <div class="card-body">
+            <span class="badge">18 Properties</span>
+            <h3 class="card-title">Hunza Valley</h3>
+            <p class="card-meta">Baltit Fort, Attabad Lake & Passu Cones</p>
+          </div>
+        </div>
+        <div class="card" onclick="window.location.href='destinations.html'" style="cursor:pointer;">
+          <img class="card-img" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Skardu" />
+          <div class="card-body">
+            <span class="badge">14 Properties</span>
+            <h3 class="card-title">Skardu & Shigar</h3>
+            <p class="card-meta">Shangrila Resort, Deosai & Cold Desert</p>
+          </div>
+        </div>
+        <div class="card" onclick="window.location.href='destinations.html'" style="cursor:pointer;">
+          <img class="card-img" src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=600&q=80" alt="Swat" />
+          <div class="card-body">
+            <span class="badge">12 Properties</span>
+            <h3 class="card-title">Swat & Kalam</h3>
+            <p class="card-meta">Malam Jabba Ski Resort & Mahodand Lake</p>
+          </div>
+        </div>
+        <div class="card" onclick="window.location.href='destinations.html'" style="cursor:pointer;">
+          <img class="card-img" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80" alt="Naran" />
+          <div class="card-body">
+            <span class="badge">15 Properties</span>
+            <h3 class="card-title">Naran Kaghan</h3>
+            <p class="card-meta">Lake Saif-ul-Malook & Babusar Top</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4 style="font-size:1.3rem;">🏔️ NorthStay Pakistan</h4>
+      <p style="font-size:0.9rem; line-height:1.7;">Pakistan's premier hotel & resort booking platform for Hunza, Skardu, Swat, Naran, and Fairy Meadows. Verified stays, instant e-tickets, and local travel support.</p>
+    </div>
+    <div>
+      <h4>Top Valleys</h4>
+      <ul>
+        <li><a href="destinations.html">Hunza Valley</a></li>
+        <li><a href="destinations.html">Skardu & Baltistan</a></li>
+        <li><a href="destinations.html">Swat & Kalam</a></li>
+        <li><a href="destinations.html">Naran & Kaghan</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="search.html">Browse Hotels</a></li>
+        <li><a href="my-trips.html">My Bookings</a></li>
+        <li><a href="travel-guide.html">Road & Weather Guide</a></li>
+        <li><a href="login.html">Account Portal</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>24/7 Traveler Support</h4>
+      <ul>
+        <li>📞 +92 51 844 9900</li>
+        <li>✉️ care@northstay.pk</li>
+        <li>📍 Blue Area, Islamabad</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 NorthStay — Northern Pakistan Tourism Platform | Designed by Saman Ramzan (FA24B1-CS-031)
+  </div>
+</footer>
+<script src="js/app.js"></script>
+
+  
+<script>
+  const grid = document.getElementById('featured-grid');
+  HOTELS.slice(0, 3).forEach(h => {
+    grid.innerHTML += `
+      <div class="card">
+        <img class="card-img" src="${h.img}" alt="${h.name}">
+        <div class="card-body">
+          <span class="badge">${h.tag}</span>
+          <h3 class="card-title">${h.name}</h3>
+          <p class="card-meta">📍 ${h.location} • ⭐ ${h.rating} (${h.reviews} reviews)</p>
+          <div class="card-footer">
+            <div class="price">PKR ${h.price.toLocaleString()} <span>/ night</span></div>
+            <button onclick="selectHotel('${h.id}')" class="btn btn-primary">View Rooms</button>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+</script>
+
+</body>
+</html>

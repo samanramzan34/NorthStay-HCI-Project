@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking Confirmed! | NorthStay Northern Pakistan</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  
+    <nav class="navbar">
+      <a href="index.html" class="logo">🏔️ North<span>Stay</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html" >Home</a></li>
+<li><a href="destinations.html" >Destinations</a></li>
+<li><a href="search.html" >Find Hotels</a></li>
+<li><a href="travel-guide.html" >Travel Guide</a></li>
+<li><a href="my-trips.html" class="active">My Trips</a></li>
+
+      </ul>
+      <div style="display:flex; gap:0.7rem;">
+        <a href="login.html" class="btn btn-outline">Sign In</a>
+        <a href="search.html" class="btn btn-accent">Book Now</a>
+      </div>
+    </nav>
+    
+  
+  <section class="container" style="max-width:760px;">
+    <div class="form-card" style="text-align:center; border-top:6px solid var(--primary);">
+      <div style="width:68px; height:68px; background:#dcfce7; color:#15803d; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:2rem; margin:0 auto 1rem;">✓</div>
+      <span class="badge">Payment Verified • E-Ticket Issued</span>
+      <h1 style="font-size:2rem; margin:0.5rem 0;">Your Northern Stay is Confirmed!</h1>
+      <p style="color:var(--text-muted); margin-bottom:1.5rem;">We have sent your booking voucher to your email and WhatsApp.</p>
+
+      <div style="background:#f8fafc; border:1px dashed var(--primary); border-radius:12px; padding:1.5rem; text-align:left; margin-bottom:1.5rem;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:0.8rem;">
+          <span style="color:var(--text-muted);">Booking Reference ID</span>
+          <strong id="conf-ref" style="color:var(--primary); font-size:1.1rem;">NS-849201</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:0.6rem;">
+          <span style="color:var(--text-muted);">Property</span>
+          <strong id="conf-hotel">Eagle's Nest Resort, Hunza</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:0.6rem;">
+          <span style="color:var(--text-muted);">Room Type</span>
+          <strong id="conf-room">Deluxe Panoramic Peak Suite</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:0.6rem;">
+          <span style="color:var(--text-muted);">Guest Name</span>
+          <strong id="conf-guest">Saman Ramzan</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:0.6rem;">
+          <span style="color:var(--text-muted);">Check-In / Out</span>
+          <strong id="conf-dates">2026-06-15 → 2026-06-18 (3 Nights)</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding-top:0.8rem; border-top:1px solid var(--border);">
+          <span style="color:var(--text-muted);">Total Paid</span>
+          <strong id="conf-total" style="color:var(--accent); font-size:1.15rem;">PKR 57,000</strong>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:1rem; justify-content:center;">
+        <a href="my-trips.html" class="btn btn-primary">Go to My Trips Dashboard</a>
+        <button onclick="window.print()" class="btn btn-outline">🖨️ Print E-Voucher</button>
+      </div>
+    </div>
+  </section>
+
+  
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4 style="font-size:1.3rem;">🏔️ NorthStay Pakistan</h4>
+      <p style="font-size:0.9rem; line-height:1.7;">Pakistan's premier hotel & resort booking platform for Hunza, Skardu, Swat, Naran, and Fairy Meadows. Verified stays, instant e-tickets, and local travel support.</p>
+    </div>
+    <div>
+      <h4>Top Valleys</h4>
+      <ul>
+        <li><a href="destinations.html">Hunza Valley</a></li>
+        <li><a href="destinations.html">Skardu & Baltistan</a></li>
+        <li><a href="destinations.html">Swat & Kalam</a></li>
+        <li><a href="destinations.html">Naran & Kaghan</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="search.html">Browse Hotels</a></li>
+        <li><a href="my-trips.html">My Bookings</a></li>
+        <li><a href="travel-guide.html">Road & Weather Guide</a></li>
+        <li><a href="login.html">Account Portal</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>24/7 Traveler Support</h4>
+      <ul>
+        <li>📞 +92 51 844 9900</li>
+        <li>✉️ care@northstay.pk</li>
+        <li>📍 Blue Area, Islamabad</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 NorthStay — Northern Pakistan Tourism Platform | Designed by Saman Ramzan (FA24B1-CS-031)
+  </div>
+</footer>
+<script src="js/app.js"></script>
+
+  
+<script>
+  const latest = JSON.parse(localStorage.getItem('latestBooking'));
+  if (latest) {
+    document.getElementById('conf-ref').innerText = latest.refId;
+    document.getElementById('conf-hotel').innerText = latest.hotelName + ' (' + latest.location + ')';
+    document.getElementById('conf-room').innerText = latest.roomName;
+    document.getElementById('conf-guest').innerText = latest.guestName;
+    document.getElementById('conf-dates').innerText = `${latest.checkin} → ${latest.checkout} (${latest.nights} Nights)`;
+    document.getElementById('conf-total').innerText = 'PKR ' + latest.total.toLocaleString();
+  }
+</script>
+
+</body>
+</html>

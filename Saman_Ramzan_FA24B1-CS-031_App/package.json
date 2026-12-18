@@ -1,0 +1,12 @@
+{
+  "name": "northstay-mobile-app",
+  "version": "1.0.0",
+  "description": "NorthStay Northern Pakistan Hotel Booking Mobile App - Saman Ramzan (FA24B1-CS-031)",
+  "main": "App.js",
+  "dependencies": {
+    "react": "18.2.0",
+    "react-native": "0.73.6",
+    "@react-navigation/native": "^6.1.17",
+    "@react-navigation/bottom-tabs": "^6.5.20"
+  }
+}

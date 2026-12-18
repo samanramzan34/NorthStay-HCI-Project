@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NorthStay Mobile App (11 Screens) — Saman Ramzan (FA24B1-CS-031)</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    :root {
+      --primary: #0f4c3a;
+      --primary-light: #1b6b53;
+      --accent: #e67e22;
+      --teal: #0d9488;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Plus Jakarta Sans', sans-serif; }
+    body {
+      background: linear-gradient(135deg, #0b2920 0%, #134e4a 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+    }
+    /* Quick Screen Jump Bar (for easy presentation & screenshot capture) */
+    .dev-toolbar {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 0.6rem 1rem;
+      border-radius: 999px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+      max-width: 960px;
+    }
+    .dev-toolbar button {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border: none;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .dev-toolbar button:hover, .dev-toolbar button.active-pill {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Realistic Smartphone Frame */
+    .phone-frame {
+      width: 390px;
+      height: 812px;
+      background: #fff;
+      border-radius: 44px;
+      border: 10px solid #0f172a;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.45);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .status-bar {
+      background: #fff;
+      padding: 10px 22px 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+      z-index: 20;
+    }
+    .notch {
+      width: 120px;
+      height: 22px;
+      background: #0f172a;
+      border-radius: 0 0 14px 14px;
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+    }
+
+    /* Screens */
+    .screen {
+      display: none;
+      flex: 1;
+      overflow-y: auto;
+      background: var(--bg);
+      padding-bottom: 76px;
+    }
+    .screen.active { display: block; }
+    .screen::-webkit-scrollbar { width: 4px; }
+    .screen::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+    /* App UI Components */
+    .app-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 1.1rem 1.2rem 1.3rem;
+      border-radius: 0 0 22px 22px;
+    }
+    .app-header h2 { font-size: 1.25rem; font-weight: 800; }
+    .app-header p { font-size: 0.8rem; opacity: 0.85; margin-top: 2px; }
+
+    .top-bar {
+      background: #fff;
+      padding: 0.9rem 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 15;
+    }
+    .back-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .p-sec { padding: 1rem 1.1rem; }
+    .m-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 0.9rem;
+      box-shadow: 0 4px 12px rgba(15,23,42,0.05);
+    }
+    .m-card img { width: 100%; height: 145px; object-fit: cover; }
+    .m-card-body { padding: 0.9rem; }
+    .badge {
+      display: inline-block;
+      background: #e6f4f1;
+      color: var(--primary);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+    .badge-amber { background: #fef3c7; color: #b45309; }
+
+    .m-btn {
+      width: 100%;
+      padding: 0.82rem;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .m-btn-primary { background: var(--primary); color: #fff; }
+    .m-btn-accent { background: var(--accent); color: #fff; }
+    .m-btn-outline { background: #fff; border: 1.5px solid var(--primary); color: var(--primary); }
+
+    .m-input {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-top: 4px;
+      margin-bottom: 0.8rem;
+      background: #fff;
+    }
+    label { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 68px;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding-bottom: 6px;
+      z-index: 25;
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    .nav-item.active { color: var(--primary); }
+    .nav-item span.ico { font-size: 1.2rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Screen Switcher Pill Bar for Quick Testing & Screenshots -->
+  <div class="dev-toolbar" id="pill-bar">
+    <button onclick="go('scr-splash')" class="active-pill" data-s="scr-splash">1. Splash</button>
+    <button onclick="go('scr-login')" data-s="scr-login">2. Login</button>
+    <button onclick="go('scr-home')" data-s="scr-home">3. Home</button>
+    <button onclick="go('scr-valleys')" data-s="scr-valleys">4. Valleys</button>
+    <button onclick="go('scr-list')" data-s="scr-list">5. Hotels</button>
+    <button onclick="go('scr-details')" data-s="scr-details">6. Details</button>
+    <button onclick="go('scr-rooms')" data-s="scr-rooms">7. Rooms</button>
+    <button onclick="go('scr-booking')" data-s="scr-booking">8. Dates</button>
+    <button onclick="go('scr-payment')" data-s="scr-payment">9. Payment</button>
+    <button onclick="go('scr-ticket')" data-s="scr-ticket">10. E-Ticket</button>
+    <button onclick="go('scr-profile')" data-s="scr-profile">11. Profile</button>
+  </div>
+
+  <div class="phone-frame">
+    <div class="notch"></div>
+    <div class="status-bar">
+      <span>9:41</span>
+      <span>5G • 100% 🔋</span>
+    </div>
+
+    <!-- SCREEN 1: SPLASH / ONBOARDING -->
+    <div id="scr-splash" class="screen active" style="padding-bottom:0; background: linear-gradient(rgba(11,41,32,0.45), rgba(11,41,32,0.88)), url('https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=800&q=80') center/cover; color:#fff;">
+      <div style="height:100%; display:flex; flex-direction:column; justify-content:flex-end; padding:2rem 1.4rem 2.5rem;">
+        <span class="badge" style="width:fit-content; background:rgba(255,255,255,0.2); color:#fff;">🏔️ NorthStay Mobile v2.0</span>
+        <h1 style="font-size:2rem; font-weight:800; line-height:1.15; margin:0.6rem 0;">Discover Northern Pakistan Stays</h1>
+        <p style="font-size:0.9rem; opacity:0.9; margin-bottom:1.5rem;">Book verified resorts in Hunza, Skardu, Swat & Naran in 60 seconds with instant QR E-Tickets.</p>
+        <button onclick="go('scr-login')" class="m-btn m-btn-accent" style="margin-bottom:0.7rem;">Get Started →</button>
+        <button onclick="go('scr-home')" class="m-btn" style="background:rgba(255,255,255,0.18); color:#fff;">Explore as Guest</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: LOGIN / SIGNUP -->
+    <div id="scr-login" class="screen" style="padding-bottom:0; background:#fff;">
+      <div class="p-sec" style="padding-top:2rem;">
+        <div style="font-size:2.4rem; margin-bottom:0.5rem;">🏔️</div>
+        <h2 style="font-size:1.55rem; font-weight:800;">Welcome Back!</h2>
+        <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1.5rem;">Sign in to unlock 15% student & family discounts</p>
+
+        <label>Email Address</label>
+        <input type="email" class="m-input" value="saman.ramzan@university.edu.pk" />
+
+        <label>Password</label>
+        <input type="password" class="m-input" value="••••••••••" />
+
+        <button onclick="go('scr-home')" class="m-btn m-btn-primary" style="margin-top:0.5rem;">Sign In</button>
+
+        <div style="text-align:center; margin:1.2rem 0; font-size:0.8rem; color:var(--muted);">— OR CONTINUE WITH —</div>
+        <button onclick="go('scr-home')" class="m-btn m-btn-outline">📱 Continue with Mobile OTP (+92)</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 3: HOME DASHBOARD -->
+    <div id="scr-home" class="screen">
+      <div class="app-header">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <p>Assalam-o-Alaikum, Saman 👋</p>
+            <h2>Where to next?</h2>
+          </div>
+          <span onclick="go('scr-profile')" style="background:rgba(255,255,255,0.2); padding:8px 11px; border-radius:12px; cursor:pointer;">👤</span>
+        </div>
+        <div onclick="go('scr-list')" style="background:#fff; color:var(--muted); padding:0.75rem 1rem; border-radius:12px; margin-top:1rem; font-size:0.85rem; font-weight:600; cursor:pointer; display:flex; justify-content:space-between;">
+          <span>🔍 Search Hunza, Skardu, Swat...</span>
+          <span style="color:var(--accent);">Filter</span>
+        </div>
+      </div>
+
+      <div class="p-sec">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.7rem;">
+          <h3 style="font-size:1rem; font-weight:800;">Popular Valleys</h3>
+          <span onclick="go('scr-valleys')" style="font-size:0.78rem; color:var(--primary); font-weight:700; cursor:pointer;">See All →</span>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.7rem; margin-bottom:1.2rem;">
+          <div onclick="go('scr-list')" class="m-card" style="margin:0; cursor:pointer;">
+            <img src="https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=400&q=80" style="height:85px;" />
+            <div style="padding:0.6rem;">
+              <strong style="font-size:0.85rem;">Hunza Valley</strong>
+              <p style="font-size:0.72rem; color:var(--muted);">18 Resorts</p>
+            </div>
+          </div>
+          <div onclick="go('scr-list')" class="m-card" style="margin:0; cursor:pointer;">
+            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" style="height:85px;" />
+            <div style="padding:0.6rem;">
+              <strong style="font-size:0.85rem;">Skardu</strong>
+              <p style="font-size:0.72rem; color:var(--muted);">14 Resorts</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="font-size:1rem; font-weight:800; margin-bottom:0.7rem;">Top Rated Stays</h3>
+        <div class="m-card" onclick="openHotel('Eagle's Nest Heritage Resort', 'Karimabad, Hunza', '18,500', 'https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=700&q=80')" style="cursor:pointer;">
+          <img src="https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=700&q=80" />
+          <div class="m-card-body">
+            <span class="badge">⭐ 4.9 • Rakaposhi View</span>
+            <h4 style="font-size:1rem;">Eagle's Nest Heritage Resort</h4>
+            <p style="font-size:0.8rem; color:var(--muted); margin:3px 0 8px;">📍 Karimabad, Hunza Valley</p>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="color:var(--primary);">PKR 18,500 <span style="font-weight:400; font-size:0.75rem;">/night</span></strong>
+              <span class="badge badge-amber">Book →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 4: EXPLORE VALLEYS -->
+    <div id="scr-valleys" class="screen">
+      <div class="top-bar">
+        <button class="back-btn" onclick="go('scr-home')">←</button>
+        <h3 style="font-size:1rem;">Explore Northern Valleys</h3>
+      </div>
+      <div class="p-sec">
+        <div class="m-card" onclick="go('scr-list')" style="cursor:pointer;">
+          <img src="https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=600&q=80" style="height:120px;" />
+          <div class="m-card-body">
+            <span class="badge">2,438m Altitude • 14°C Clear</span>
+            <h4>Hunza & Attabad Lake</h4>
+            <p style="font-size:0.8rem; color:var(--muted);">Baltit Fort, Passu Cones & Turquoise Boating</p>
+          </div>
+        </div>
+        <div class="m-card" onclick="go('scr-list')" style="cursor:pointer;">
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" style="height:120px;" />
+          <div class="m-card-body">
+            <span class="badge">2,228m Altitude • 16°C Sunny</span>
+            <h4>Skardu & Shigar Valley</h4>
+            <p style="font-size:0.8rem; color:var(--muted);">Shangrila Resort, Deosai & Cold Desert</p>
+          </div>
+        </div>
+        <div class="m-card" onclick="go('scr-list')" style="cursor:pointer;">
+          <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=600&q=80" style="height:120px;" />
+          <div class="m-card-body">
+            <span class="badge">2,804m Altitude • Pine Forest</span>
+            <h4>Swat & Malam Jabba</h4>
+            <p style="font-size:0.8rem; color:var(--muted);">Chairlift, Ski Resort & Mahodand Lake</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 5: HOTEL SEARCH RESULTS -->
+    <div id="scr-list" class="screen">
+      <div class="top-bar">
+        <button class="back-btn" onclick="go('scr-home')">←</button>
+        <div>
+          <h3 style="font-size:0.98rem;">Available Hotels (4)</h3>
+          <p style="font-size:0.72rem; color:var(--muted);">Jun 15 – Jun 18 • 2 Adults</p>
+        </div>
+      </div>
+      <div class="p-sec">
+        <div class="m-card" onclick="openHotel('Eagle's Nest Heritage Resort', 'Karimabad, Hunza', '18,500', 'https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=700&q=80')" style="cursor:pointer;">
+          <img src="https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=700&q=80" style="height:125px;" />
+          <div class="m-card-body">
+            <span class="badge">Hunza • ⭐ 4.9</span>
+            <h4>Eagle's Nest Heritage Resort</h4>
+            <p style="font-size:0.8rem; color:var(--muted);">Free Breakfast • Central Heating</p>
+            <strong style="color:var(--primary); display:block; margin-top:6px;">PKR 18,500 / night</strong>
+          </div>
+        </div>
+
+        <div class="m-card" onclick="openHotel('Shangrila Lakefront Cottages', 'Lower Kachura, Skardu', '24,000', 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=700&q=80')" style="cursor:pointer;">
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=700&q=80" style="height:125px;" />
+          <div class="m-card-body">
+            <span class="badge">Skardu • ⭐ 4.9</span>
+            <h4>Shangrila Lakefront Cottages</h4>
+            <p style="font-size:0.8rem; color:var(--muted);">Private Lake Deck • Airport Pickup</p>
+            <strong style="color:var(--primary); display:block; margin-top:6px;">PKR 24,000 / night</strong>
+          </div>
+        </div>
+
+        <div class="m-card" onclick="openHotel('Pine Crest Alpine Resort', 'Malam Jabba, Swat', '14,500', 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=700&q=80')" style="cursor:pointer;">
+          <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=700&q=80" style="height:125px;" />
+          <div class="m-card-body">
+            <span class="badge">Swat • ⭐ 4.7</span>
+            <h4>Pine Crest Alpine Resort</h4>
+            <p style="font-size:0.8rem; color:var(--muted);">Ski Slope Access • Pine View</p>
+            <strong style="color:var(--primary); display:block; margin-top:6px;">PKR 14,500 / night</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 6: HOTEL DETAILS -->
+    <div id="scr-details" class="screen">
+      <div class="top-bar">
+        <button class="back-btn" onclick="go('scr-list')">←</button>
+        <h3 style="font-size:0.98rem;">Resort Details</h3>
+      </div>
+      <img id="d-img" src="https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=700&q=80" style="width:100%; height:200px; object-fit:cover;" />
+      <div class="p-sec">
+        <span class="badge badge-amber">Verified Luxury Stay • ⭐ 4.9</span>
+        <h2 id="d-name" style="font-size:1.25rem; margin:4px 0;">Eagle's Nest Heritage Resort</h2>
+        <p id="d-loc" style="font-size:0.82rem; color:var(--muted); margin-bottom:0.8rem;">📍 Karimabad, Hunza</p>
+        <p style="font-size:0.84rem; color:var(--text); line-height:1.5; margin-bottom:1rem;">Panoramic snow-peak views, organic Hunza breakfast, 24/7 room heating, and bonfire terrace included.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:1.2rem;">
+          <span class="badge">✓ Free Breakfast</span>
+          <span class="badge">✓ Room Heater</span>
+          <span class="badge">✓ High-Speed WiFi</span>
+          <span class="badge">✓ Jeep Tours</span>
+        </div>
+        <button onclick="go('scr-rooms')" class="m-btn m-btn-accent">Select Room Category →</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 7: ROOM SELECTION -->
+    <div id="scr-rooms" class="screen">
+      <div class="top-bar">
+        <button class="back-btn" onclick="go('scr-details')">←</button>
+        <h3 style="font-size:0.98rem;">Choose Room Type</h3>
+      </div>
+      <div class="p-sec">
+        <div class="m-card">
+          <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=600&q=80" style="height:115px;" />
+          <div class="m-card-body">
+            <span class="badge">2 Adults • Queen Bed</span>
+            <h4>Standard Valley Room</h4>
+            <p style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;">Wooden interior, heated bath & breakfast</p>
+            <button onclick="pickRoom('Standard Valley Room', 18500)" class="m-btn m-btn-primary">Select • PKR 18,500/night</button>
+          </div>
+        </div>
+        <div class="m-card" style="border:2px solid var(--accent);">
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=600&q=80" style="height:115px;" />
+          <div class="m-card-body">
+            <span class="badge badge-amber">Most Popular • Glass Balcony</span>
+            <h4>Deluxe Peak View Suite</h4>
+            <p style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;">Private mountain balcony, King bed & fireplace</p>
+            <button onclick="pickRoom('Deluxe Peak View Suite', 24000)" class="m-btn m-btn-accent">Select • PKR 24,000/night</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 8: DATES & GUEST INFO -->
+    <div id="scr-booking" class="screen">
+      <div class="top-bar">
+        <button class="back-btn" onclick="go('scr-rooms')">←</button>
+        <h3 style="font-size:0.98rem;">Dates & Guest Details</h3>
+      </div>
+      <div class="p-sec">
+        <div class="m-card" style="padding:0.9rem;">
+          <label>Check-In Date</label>
+          <input type="date" class="m-input" value="2026-06-15" />
+          <label>Check-Out Date</label>
+          <input type="date" class="m-input" value="2026-06-18" />
+          <label>Full Name</label>
+          <input type="text" class="m-input" value="Saman Ramzan" />
+          <label>Mobile Number (WhatsApp E-Ticket)</label>
+          <input type="tel" class="m-input" value="+92 300 5551234" />
+          <button onclick="go('scr-payment')" class="m-btn m-btn-accent">Proceed to Payment →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 9: PAYMENT -->
+    <div id="scr-payment" class="screen">
+      <div class="top-bar">
+        <button class="back-btn" onclick="go('scr-booking')">←</button>
+        <h3 style="font-size:0.98rem;">Checkout & Payment</h3>
+      </div>
+      <div class="p-sec">
+        <div class="m-card" style="padding:0.9rem;">
+          <span class="badge">3 Nights Stay • Instant Confirmation</span>
+          <h4 id="pay-room" style="margin:6px 0;">Deluxe Peak View Suite</h4>
+          <p style="font-size:0.82rem; color:var(--muted);">Total Payable (incl. taxes): <strong style="color:var(--primary);" id="pay-total">PKR 73,500</strong></p>
+        </div>
+
+        <div class="m-card" style="padding:0.9rem;">
+          <label style="display:block; margin-bottom:8px;">Choose Payment Method</label>
+          <div style="border:2px solid var(--primary); padding:0.65rem; border-radius:10px; margin-bottom:0.6rem; font-size:0.85rem; font-weight:700; background:#eef5f2;">
+            📱 JazzCash / EasyPaisa Mobile Wallet
+          </div>
+          <div style="border:1px solid var(--border); padding:0.65rem; border-radius:10px; margin-bottom:0.8rem; font-size:0.85rem; font-weight:600;">
+            💳 Visa / Mastercard Debit Card
+          </div>
+          <label>Mobile Account Number</label>
+          <input type="text" class="m-input" value="0300-5551234" />
+          <button onclick="go('scr-ticket')" class="m-btn m-btn-accent">Pay & Generate E-Ticket ✓</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 10: QR E-TICKET CONFIRMATION -->
+    <div id="scr-ticket" class="screen">
+      <div class="top-bar">
+        <button class="back-btn" onclick="go('scr-home')">🏠</button>
+        <h3 style="font-size:0.98rem;">Booking E-Ticket</h3>
+      </div>
+      <div class="p-sec">
+        <div class="m-card" style="padding:1.2rem; text-align:center; border-top:5px solid var(--primary);">
+          <div style="width:48px; height:48px; background:#dcfce7; color:#15803d; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.5rem; margin:0 auto 0.6rem;">✓</div>
+          <span class="badge">Confirmed • ID: NS-904821</span>
+          <h3 style="margin:6px 0;" id="t-hotel">Eagle's Nest Heritage Resort</h3>
+          <p style="font-size:0.8rem; color:var(--muted); margin-bottom:1rem;" id="t-room">Deluxe Peak View Suite • 3 Nights</p>
+
+          <!-- Stylized QR Code Box -->
+          <div style="width:130px; height:130px; margin:0 auto 1rem; border:2px dashed var(--primary); border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#f8fafc;">
+            <div style="font-size:2.4rem; letter-spacing:2px;">🏁📱</div>
+            <span style="font-size:0.68rem; font-weight:800; color:var(--primary);">SCAN AT CHECK-IN</span>
+          </div>
+
+          <div style="text-align:left; font-size:0.8rem; background:#f8fafc; padding:0.8rem; border-radius:10px; margin-bottom:1rem;">
+            <p><strong>Guest:</strong> Saman Ramzan</p>
+            <p><strong>Dates:</strong> 15 Jun – 18 Jun 2026</p>
+            <p><strong>Status:</strong> Paid in Full</p>
+          </div>
+          <button onclick="go('scr-profile')" class="m-btn m-btn-primary">View in My Bookings</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 11: USER PROFILE & SAVED TRIPS -->
+    <div id="scr-profile" class="screen">
+      <div class="app-header" style="text-align:center;">
+        <div style="width:58px; height:58px; background:#fff; color:var(--primary); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.5rem; font-weight:800; margin:0 auto 0.5rem;">SR</div>
+        <h2>Saman Ramzan</h2>
+        <p>FA24B1-CS-031 • Gold Explorer Member</p>
+      </div>
+      <div class="p-sec">
+        <h4 style="margin-bottom:0.6rem;">Active Reservations (1)</h4>
+        <div class="m-card" onclick="go('scr-ticket')" style="padding:0.9rem; cursor:pointer;">
+          <span class="badge">Upcoming • NS-904821</span>
+          <h4 style="margin-top:4px;">Eagle's Nest Heritage Resort</h4>
+          <p style="font-size:0.78rem; color:var(--muted);">Karimabad, Hunza • Jun 15 – Jun 18</p>
+        </div>
+        <div class="m-card" style="padding:0.9rem;">
+          <p style="font-size:0.85rem; font-weight:700; margin-bottom:0.5rem;">⚙️ App Settings</p>
+          <p style="font-size:0.8rem; color:var(--muted); padding:6px 0; border-bottom:1px solid var(--border);">Offline E-Tickets: Enabled</p>
+          <p style="font-size:0.8rem; color:var(--muted); padding:6px 0;">24/7 Northern Helpline: +92 51 844 9900</p>
+        </div>
+        <button onclick="go('scr-splash')" class="m-btn m-btn-outline">Sign Out</button>
+      </div>
+    </div>
+
+    <!-- BOTTOM TAB BAR -->
+    <div class="bottom-nav">
+      <button class="nav-item active" onclick="go('scr-home')"><span class="ico">🏠</span>Home</button>
+      <button class="nav-item" onclick="go('scr-valleys')"><span class="ico">🏔️</span>Valleys</button>
+      <button class="nav-item" onclick="go('scr-list')"><span class="ico">🔍</span>Hotels</button>
+      <button class="nav-item" onclick="go('scr-ticket')"><span class="ico">🎟️</span>Ticket</button>
+      <button class="nav-item" onclick="go('scr-profile')"><span class="ico">👤</span>Profile</button>
+    </div>
+  </div>
+
+  <script>
+    function go(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+      document.querySelectorAll('#pill-bar button').forEach(b => {
+        b.classList.toggle('active-pill', b.dataset.s === screenId);
+      });
+    }
+
+    function openHotel(name, loc, price, img) {
+      document.getElementById('d-name').innerText = name;
+      document.getElementById('d-loc').innerText = '📍 ' + loc;
+      document.getElementById('d-img').src = img;
+      document.getElementById('t-hotel').innerText = name;
+      go('scr-details');
+    }
+
+    function pickRoom(roomName, rate) {
+      document.getElementById('pay-room').innerText = roomName;
+      document.getElementById('t-room').innerText = roomName + ' • 3 Nights';
+      document.getElementById('pay-total').innerText = 'PKR ' + ((rate * 3) + 1500).toLocaleString();
+      go('scr-booking');
+    }
+  </script>
+</body>
+</html>
